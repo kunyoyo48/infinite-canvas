@@ -5,7 +5,7 @@ description: 前端优先的本地开发方式
 
 # 本地开发
 
-当前主应用以 `web/` 前端为主，AI 请求由浏览器前台直连用户自己的 OpenAI 兼容接口。
+当前主应用以 `web/` 前端为主，AI 请求由浏览器前台直连内置的 OpenAI 兼容接口 `https://api.xnnapi.top/v1`。
 
 ## 1. 启动前端
 
@@ -23,7 +23,7 @@ http://localhost:3000
 
 ## 2. 配置模型
 
-打开右上角配置弹窗，填写自己的 `Base URL`、`API Key` 和模型名。第三方提示词和 WebDAV 都由浏览器前端直连。
+打开右上角配置弹窗，填写自己的 `API Key` 和模型名；接口地址已锁定为 `https://api.xnnapi.top/v1`，不可修改。第三方提示词和 WebDAV 都由浏览器前端直连。
 
 ## 3. 启动文档站
 

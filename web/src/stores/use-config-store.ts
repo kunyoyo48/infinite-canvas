@@ -77,22 +77,21 @@ export type ChannelCredentialsImportResult = {
 
 export const CONFIG_STORE_KEY = "infinite-canvas:ai_config_store";
 const CHANNEL_MODEL_SEPARATOR = "::";
-const OPENAI_BASE_URL = "https://www.xnnapi.top/v1";
-const GEMINI_BASE_URL = "https://generativelanguage.googleapis.com";
-const LEGACY_OPENAI_BASE_URL = "https://api.openai.com";
+/** The provider endpoint is fixed for every channel; the settings UI does not allow changing it. */
+export const API_BASE_URL = "https://api.xnnapi.top/v1";
 export const LOCAL_PROXY_PACKAGE = "@basketikun/canvas-proxy";
 export const DEFAULT_LOCAL_PROXY_URL = "http://127.0.0.1:23210";
 
 export const defaultConfig: AiConfig = {
     channelMode: "local",
-    baseUrl: OPENAI_BASE_URL,
+    baseUrl: API_BASE_URL,
     apiKey: "",
     apiFormat: "openai",
     channels: [
         {
             id: "default",
             name: i18n.t("config.channels.defaultName"),
-            baseUrl: OPENAI_BASE_URL,
+            baseUrl: API_BASE_URL,
             apiKey: "",
             apiFormat: "openai",
             models: [
@@ -254,14 +253,14 @@ export const useConfigStore = create<ConfigStore>()(
         }),
         {
             name: CONFIG_STORE_KEY,
-            version: 1,
-            migrate: (persisted, version) => (version < 1 ? migrateLegacyBaseUrls(persisted) : (persisted as PersistedConfig)),
+            version: 2,
+            migrate: (persisted, version) => (version < 2 ? migrateLockedBaseUrl(persisted) : (persisted as PersistedConfig)),
             partialize: (state) => ({ config: state.config, webdav: state.webdav }),
             merge: (persisted, current) => {
                 const persistedState = (persisted || {}) as Partial<ConfigStore>;
                 const persistedConfig = (persistedState.config || {}) as Partial<AiConfig>;
                 const persistedWebdav = (persistedState.webdav || {}) as Partial<WebdavSyncConfig>;
-                const config = { ...defaultConfig, ...persistedConfig };
+                const config = withLockedBaseUrl({ ...defaultConfig, ...persistedConfig });
                 if (!Array.isArray(persistedConfig.channels)) config.channels = [];
                 const channels = normalizeChannels(config);
                 const models = modelOptionsFromChannels(channels);
@@ -328,7 +327,7 @@ export function createModelChannel(channel?: Partial<ModelChannel>): ModelChanne
     return {
         id: channel?.id?.trim() || nanoid(),
         name: channel?.name?.trim() || i18n.t("config.channels.newName"),
-        baseUrl: channel?.baseUrl?.trim() || defaultBaseUrlForApiFormat(apiFormat),
+        baseUrl: API_BASE_URL,
         apiKey: channel?.apiKey || "",
         apiFormat,
         models: normalizeChannelModels(channel?.models),
@@ -343,7 +342,7 @@ export function upsertChannelCredentials(
     if (!rawBaseUrl) return { status: "missing-base-url", config };
     if (!isHttpBaseUrl(rawBaseUrl)) return { status: "invalid-base-url", config };
 
-    const baseUrl = normalizeImportedBaseUrl(rawBaseUrl);
+    const baseUrl = API_BASE_URL;
     const apiKey = input.apiKey?.trim() || "";
     const matchingIndex = config.channels.findIndex((channel) => normalizedBaseUrlKey(channel.baseUrl) === normalizedBaseUrlKey(baseUrl));
 
@@ -483,32 +482,24 @@ function normalizeChannels(config: AiConfig) {
     return channels;
 }
 
-export function defaultBaseUrlForApiFormat(apiFormat: ApiCallFormat) {
-    if (apiFormat === "gemini") return GEMINI_BASE_URL;
-    return OPENAI_BASE_URL;
-}
-
-function upgradeLegacyBaseUrl(baseUrl: string | undefined) {
-    if (!baseUrl) return baseUrl;
-    const normalizedBaseUrl = baseUrl.trim().replace(/\/+$/, "").toLowerCase();
-    if (normalizedBaseUrl !== LEGACY_OPENAI_BASE_URL && normalizedBaseUrl !== `${LEGACY_OPENAI_BASE_URL}/v1`) return baseUrl;
-    return OPENAI_BASE_URL;
-}
-
 type PersistedConfig = Pick<ConfigStore, "config" | "webdav">;
 
-function migrateLegacyBaseUrls(persisted: unknown): PersistedConfig {
+/** Force the locked provider endpoint onto the config and every channel. */
+export function withLockedBaseUrl(config: AiConfig): AiConfig {
+    const channels = Array.isArray(config.channels) ? config.channels.map((channel) => ({ ...channel, baseUrl: API_BASE_URL })) : config.channels;
+    return { ...config, baseUrl: API_BASE_URL, channels };
+}
+
+function migrateLockedBaseUrl(persisted: unknown): PersistedConfig {
     const persistedState = (persisted || {}) as Partial<PersistedConfig>;
     const persistedConfig = persistedState.config;
     if (!persistedConfig) return persistedState as PersistedConfig;
-    const channels = Array.isArray(persistedConfig.channels)
-        ? persistedConfig.channels.map((channel) => ({ ...channel, baseUrl: upgradeLegacyBaseUrl(channel.baseUrl) || channel.baseUrl }))
-        : persistedConfig.channels;
+    const channels = Array.isArray(persistedConfig.channels) ? persistedConfig.channels.map((channel) => ({ ...channel, baseUrl: API_BASE_URL })) : persistedConfig.channels;
     return {
         ...persistedState,
         config: {
             ...persistedConfig,
-            baseUrl: upgradeLegacyBaseUrl(persistedConfig.baseUrl) || persistedConfig.baseUrl,
+            baseUrl: API_BASE_URL,
             channels,
         },
     } as PersistedConfig;

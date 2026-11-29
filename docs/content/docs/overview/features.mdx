@@ -27,7 +27,7 @@ description: Major features available in the current project
 
 ## AI generation
 
-- Connect to user-provided OpenAI-compatible endpoints directly from the browser.
+- Connect to the built-in OpenAI-compatible endpoint `https://api.xnnapi.top/v1` directly from the browser; the endpoint is locked and cannot be changed.
 - Configure multiple channels, fetch or enter model names, and choose default text, image, and video models.
 - Support image count, aspect ratio, quality, transparent backgrounds, reasoning effort, and custom invocation scripts.
 - Support OpenAI-style video endpoints.
@@ -63,5 +63,5 @@ See [Third-party Prompt Sources](/docs/overview/third-party-prompt-repositories)
 ## Current limitations
 
 - The project is frontend-first and does not provide built-in cloud accounts or cloud storage.
-- API keys remain in browser storage and requests are sent directly to configured providers.
+- API keys remain in browser storage and requests are sent directly to the built-in provider.
 - Production Docker static-resource paths still require broader deployment verification.

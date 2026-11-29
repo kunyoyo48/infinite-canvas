@@ -5,7 +5,7 @@ description: Frontend-first local development
 
 # Local Development
 
-The main application lives in `web/`. The browser sends AI requests directly to the user's OpenAI-compatible endpoint.
+The main application lives in `web/`. The browser sends AI requests directly to the built-in OpenAI-compatible endpoint `https://api.xnnapi.top/v1`.
 
 ## Start the frontend
 
@@ -15,7 +15,7 @@ bun install
 bun run dev
 ```
 
-Open `http://localhost:3000`, then enter your `Base URL`, `API Key`, and model names in Settings. Prompt sources and WebDAV are also accessed directly by the browser.
+Open `http://localhost:3000`, then enter your `API Key` and model names in Settings; the API endpoint is locked to `https://api.xnnapi.top/v1`. Prompt sources and WebDAV are also accessed directly by the browser.
 
 ## Start the documentation site
 

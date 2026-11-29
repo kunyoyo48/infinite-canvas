@@ -101,6 +101,14 @@ type AgentStore = {
 
 export const CANVAS_AGENT_PANEL_MOTION_MS = 500;
 
+const LEGACY_DIRECT_AGENT_BASE_URL = "https://www.xnnapi.top/v1";
+
+/** Upgrade the previously saved default endpoint so existing users move to the new host. */
+function initialDirectBaseUrl() {
+    const stored = typeof window === "undefined" ? "" : (localStorage.getItem("canvas-agent-direct-base-url") || "").trim();
+    return !stored || stored.replace(/\/+$/, "").toLowerCase() === LEGACY_DIRECT_AGENT_BASE_URL ? DIRECT_AGENT_BASE_URL : stored;
+}
+
 export const useAgentStore = create<AgentStore>((set, get) => ({
     width: typeof window === "undefined" ? 440 : Number(localStorage.getItem("canvas-agent-panel-width")) || 440,
     panelOpen: false,
@@ -109,7 +117,7 @@ export const useAgentStore = create<AgentStore>((set, get) => ({
     canvasContext: null,
     connectionMode: typeof window === "undefined" ? "local" : localStorage.getItem("canvas-agent-connection-mode") === "direct" ? "direct" : "local",
     directApiKey: typeof window === "undefined" ? "" : localStorage.getItem("canvas-agent-direct-api-key") || "",
-    directBaseUrl: typeof window === "undefined" ? DIRECT_AGENT_BASE_URL : localStorage.getItem("canvas-agent-direct-base-url") || DIRECT_AGENT_BASE_URL,
+    directBaseUrl: initialDirectBaseUrl(),
     directModel: typeof window === "undefined" ? "" : localStorage.getItem("canvas-agent-direct-model") || "",
     url: typeof window === "undefined" ? "http://127.0.0.1:17371" : localStorage.getItem("canvas-agent-url") || "http://127.0.0.1:17371",
     token: typeof window === "undefined" ? "" : localStorage.getItem("canvas-agent-token") || "",
