@@ -57,7 +57,7 @@ description: 当前项目已实现的主要功能
 
 ## AI 生成
 
-项目默认使用前台直连：前端使用浏览器本地配置的 Base URL、API Key 和 Model 直接请求 OpenAI 兼容接口，不再通过项目服务端转发 AI 请求。
+项目默认使用前台直连：前端使用浏览器本地配置的 API Key 和 Model 直接请求内置的 OpenAI 兼容接口 `https://api.xnnapi.top/v1`（接口地址已锁定，不可修改），不再通过项目服务端转发 AI 请求。
 
 OpenAI 兼容图像和文本能力继续复用现有接口：
 
@@ -70,13 +70,12 @@ OpenAI 兼容图像和文本能力继续复用现有接口：
 
 - OpenAI 风格视频：`POST /v1/videos`、`GET /v1/videos/{id}`、`GET /v1/videos/{id}/content`。
 
-Base URL 如果已经以 `/v1` 结尾，系统不会再追加 `/v1`。
+接口地址固定为 `https://api.xnnapi.top/v1`，请求时不会重复拼接 `/v1`。
 
-配置弹窗里的“拉取模型列表”会真实请求 OpenAI `/models`。
+配置弹窗里的“拉取模型列表”会真实请求 `https://api.xnnapi.top/v1/models`。
 
 可配置项：
 
-- Base URL。
 - API Key。
 - 默认模型。
 - 图片质量。

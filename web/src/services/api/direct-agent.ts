@@ -2,7 +2,7 @@ import i18n from "@/i18n";
 import type { CanvasAgentSnapshot } from "@/lib/canvas/canvas-agent-ops";
 
 /** Default OpenAI-compatible endpoint for the direct Agent mode; the user can point it elsewhere. */
-export const DIRECT_AGENT_BASE_URL = "https://www.xnnapi.top/v1";
+export const DIRECT_AGENT_BASE_URL = "https://api.xnnapi.top/v1";
 
 const DIRECT_AGENT_MAX_TOOL_ROUNDS = 8;
 const DIRECT_AGENT_MAX_HISTORY_MESSAGES = 24;

@@ -9,7 +9,7 @@ To try the project, deploy or start the `web/` frontend.
 
 ## Deploy with Vercel
 
-Import the repository into Vercel. The root `vercel.json` builds `web/`. AI requests are sent directly from the browser to your OpenAI-compatible endpoint, so no additional application server is required.
+Import the repository into Vercel. The root `vercel.json` builds `web/`. AI requests are sent directly from the browser to the built-in OpenAI-compatible endpoint `https://api.xnnapi.top/v1`, so no additional application server is required.
 
 ## Run locally
 
@@ -31,7 +31,7 @@ docker run --rm -p 3000:3000 infinite-canvas
 
 ## First-time setup
 
-- Open Settings and enter your `Base URL`, `API Key`, and model names.
+- Open Settings and enter your `API Key` and model names; the API endpoint is locked to `https://api.xnnapi.top/v1`.
 - Open `/prompts` to fetch prompt repositories directly from the browser and cache them in IndexedDB.
 - Configure WebDAV if you want to synchronize canvases, assets, and generation history across devices.
 
