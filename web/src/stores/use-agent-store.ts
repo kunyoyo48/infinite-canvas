@@ -101,9 +101,9 @@ type AgentStore = {
 
 export const CANVAS_AGENT_PANEL_MOTION_MS = 500;
 
-const LEGACY_DIRECT_AGENT_BASE_URL = "https://www.xnnapi.top/v1";
+const LEGACY_DIRECT_AGENT_BASE_URL = "https://api.xnnapi.top/v1";
 
-/** Upgrade the previously saved default endpoint so existing users move to the new host. */
+/** Upgrade the previously saved default endpoint so existing users move back to the working host. */
 function initialDirectBaseUrl() {
     const stored = typeof window === "undefined" ? "" : (localStorage.getItem("canvas-agent-direct-base-url") || "").trim();
     return !stored || stored.replace(/\/+$/, "").toLowerCase() === LEGACY_DIRECT_AGENT_BASE_URL ? DIRECT_AGENT_BASE_URL : stored;

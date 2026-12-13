@@ -7,3 +7,4 @@ description: Planned follow-up work
 
 - Replace the Claude Code CLI adapter with a Claude Agent SDK adapter and improve the tool queue, following the [Local Agent Integration Plan](/docs/progress/local-agent-integration-plan).
 - Add Skill installation from web search, Skill resource-file management, and controlled local-memory persistence.
+- Upstream 1.0 migration: upstream now has a rewritten 1.0 product with a new home / create / canvas / assets structure and browser storage that is incompatible with 0.x data. If it is adopted, migrate feature by feature on a dedicated branch and keep this fork's locked endpoint, GIF output, reference compression, batch generation and download, and direct Agent mode instead of overwriting the current code.

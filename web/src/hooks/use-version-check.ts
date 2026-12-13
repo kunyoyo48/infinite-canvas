@@ -4,8 +4,11 @@ import { useTranslation } from "react-i18next";
 import { APP_VERSION } from "@/constant/env";
 import { parseChangelog, type ReleaseInfo } from "@/lib/release";
 
-const latestVersionUrl = "https://raw.githubusercontent.com/basketikun/infinite-canvas/main/VERSION";
-const latestChangelogUrl = "https://raw.githubusercontent.com/basketikun/infinite-canvas/main/CHANGELOG.md";
+// The release feed must match this fork; upstream moved to a separate 1.0 rewrite
+// whose data and UI are incompatible, so advertising it as an update is misleading.
+const releaseRepo = import.meta.env.VITE_RELEASE_REPO || "kunyoyo48/infinite-canvas";
+const latestVersionUrl = `https://raw.githubusercontent.com/${releaseRepo}/main/VERSION`;
+const latestChangelogUrl = `https://raw.githubusercontent.com/${releaseRepo}/main/CHANGELOG.md`;
 
 function readLocalReleases(): ReleaseInfo[] {
     return __APP_RELEASES__ || [];

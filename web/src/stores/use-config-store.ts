@@ -78,7 +78,7 @@ export type ChannelCredentialsImportResult = {
 export const CONFIG_STORE_KEY = "infinite-canvas:ai_config_store";
 const CHANNEL_MODEL_SEPARATOR = "::";
 /** The provider endpoint is fixed for every channel; the settings UI does not allow changing it. */
-export const API_BASE_URL = "https://api.xnnapi.top/v1";
+export const API_BASE_URL = "https://www.xnnapi.top/v1";
 export const LOCAL_PROXY_PACKAGE = "@basketikun/canvas-proxy";
 export const DEFAULT_LOCAL_PROXY_URL = "http://127.0.0.1:23210";
 
