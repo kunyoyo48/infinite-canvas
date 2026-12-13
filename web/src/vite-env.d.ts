@@ -11,4 +11,6 @@ interface ImportMetaEnv {
     readonly VITE_ANALYTICS_GA4_ID?: string;
     // Baidu Analytics site ID
     readonly VITE_ANALYTICS_BAIDU_ID?: string;
+    // Optional owner/repo override for the version feed; defaults to this fork.
+    readonly VITE_RELEASE_REPO?: string;
 }
